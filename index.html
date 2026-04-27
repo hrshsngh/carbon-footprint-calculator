@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbon Footprint Calculator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1>Carbon Footprint Calculator</h1>
+            <p>Calculate your environmental impact and find ways to reduce it.</p>
+        </header>
+
+        <main>
+            <div class="calculator-card">
+                <form id="carbon-form">
+                    <!-- Transport Section -->
+                    <section class="form-section">
+                        <h2><span class="icon">🚗</span> Transportation</h2>
+                        <div class="input-group">
+                            <label for="car-miles">Miles driven per month</label>
+                            <input type="number" id="car-miles" placeholder="e.g. 1000" min="0">
+                        </div>
+                        <div class="input-group">
+                            <label for="transit-miles">Public transit miles per month</label>
+                            <input type="number" id="transit-miles" placeholder="e.g. 200" min="0">
+                        </div>
+                        <div class="input-group">
+                            <label for="flights">Flights taken per year (round trips)</label>
+                            <input type="number" id="flights" placeholder="e.g. 2" min="0">
+                        </div>
+                    </section>
+
+                    <!-- Home Energy Section -->
+                    <section class="form-section">
+                        <h2><span class="icon">⚡</span> Home Energy</h2>
+                        <div class="input-group">
+                            <label for="electricity">Electricity (kWh/month)</label>
+                            <input type="number" id="electricity" placeholder="e.g. 900" min="0">
+                        </div>
+                        <div class="input-group">
+                            <label for="gas">Natural Gas (Therms/month)</label>
+                            <input type="number" id="gas" placeholder="e.g. 50" min="0">
+                        </div>
+                    </section>
+
+                    <!-- Lifestyle Section -->
+                    <section class="form-section">
+                        <h2><span class="icon">🥗</span> Lifestyle & Diet</h2>
+                        <div class="input-group">
+                            <label for="diet">Primary Diet</label>
+                            <select id="diet">
+                                <option value="meat-heavy">Meat-heavy (daily meat)</option>
+                                <option value="average" selected>Average</option>
+                                <option value="vegetarian">Vegetarian</option>
+                                <option value="vegan">Vegan</option>
+                            </select>
+                        </div>
+                    </section>
+
+                    <button type="submit" class="submit-btn">Calculate Footprint</button>
+                </form>
+            </div>
+
+            <div class="results-card hidden" id="results-card">
+                <h2>Your Annual Carbon Footprint</h2>
+                <div class="total-score">
+                    <span id="total-tons">0</span>
+                    <span class="unit">Tons of CO2e</span>
+                </div>
+                
+                <div class="chart-container">
+                    <div class="bar-chart">
+                        <div class="bar-group">
+                            <div class="bar transport-bar" id="transport-bar"></div>
+                            <span>Transport</span>
+                        </div>
+                        <div class="bar-group">
+                            <div class="bar energy-bar" id="energy-bar"></div>
+                            <span>Energy</span>
+                        </div>
+                        <div class="bar-group">
+                            <div class="bar diet-bar" id="diet-bar"></div>
+                            <span>Diet</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feedback">
+                    <p id="feedback-text">Loading...</p>
+                </div>
+                
+                <button id="reset-btn" class="secondary-btn">Recalculate</button>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
